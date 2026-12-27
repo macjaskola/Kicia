@@ -4,13 +4,13 @@
 
 ![Kicia tuż po włączeniu: logo z kotem i wiersz poleceń](zrzuty/start.png)
 
-Kicia to jądro systemu operacyjnego napisane od zera. Jądro to ta część systemu, która dzieli procesor i pamięć między programy, obsługuje pliki, ekran i klawiaturę i pilnuje, żeby jeden program nie zepsuł drugiego.
+Kicia to jądro systemu operacyjnego, napisana od zera, wzorująca się na jądrze Linuxa.
 
 Kicia działa na procesorach ARM i rozumie programy napisane dla Linuksa. Dzięki temu można na niej zagrać w Dooma.
 
 ![Doom uruchomiony w Kici](zrzuty/doom.png)
 
-**To projekt do nauki i zabawy.** Kicia działa w emulatorze QEMU na Macu z procesorem Apple. Na prawdziwym komputerze jeszcze nie ruszy.
+**To projekt do nauki i zabawy.** Kicia działa w emulatorze QEMU na Macu z procesorem Apple. Plan napisania Kicii na procesory x86-64 jest w Naszym backlogu :).
 
 ## Co potrafi
 
@@ -69,6 +69,9 @@ Obie aplikacje pojawią się w tym samym folderze.
 ## Czego jeszcze nie ma
 
 Internetu, dźwięku, obsługi kilku rdzeni procesora i wersji na zwykłego peceta z prawdziwym pendrive'em.
+
+Najważniejsza informacja - "jeszcze". Kicia to kernel z potencjałem, który jest w planach rozwoju. 
+Plan na przyszłość? Wydanie Kici na procesory x86-64 na początek. Skompilowanie Kici na takich minimalnych wymaganiach, by odpalić ją na jakimś śmiesznym układzie typu Lidlomix albo Pralka because why hot?
 
 ## Licencja
 
