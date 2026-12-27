@@ -50,7 +50,7 @@ Potrzebujesz Maca z procesorem M1 lub nowszym.
 
 Druga ikona, „Pendrive z Kicią”, uruchamia ten sam system przez UEFI. Pliki są wspólne, ale obu ikon nie da się włączyć naraz.
 
-Pliki z Kici są na Macu w `~/Library/Application Support/Kicia/pendrive.img`. Zajmują najwyżej 64 MB.
+Pliki zapisane w Kici zajmują na Macu najwyżej 64 MB.
 
 ## Jak to działa
 
