@@ -1,0 +1,20 @@
+#!/bin/sh
+# Uruchamia programy, które próbują zepsuć system, i sprawdza, czy jądro sobie z nimi radzi.
+zle=0
+proba() { # opis, co robić, oczekiwany kod
+	printf '%s\033[52G' "$1"
+	{ (psuj $2 >/tmp/psuj.txt; exit $?); k=$?; } 2>/dev/null
+	if [ $k = $3 ]; then printf '\033[1;32m%s\033[0m\n' "$4"; else printf '\033[1;31mkod %s, a miał być %s\033[0m\n' $k $3; zle=1; fi
+}
+echo
+proba 'Zapis do pamięci jądra' zapis 139 'program zamknięty'
+proba 'Odczyt pamięci jądra' odczyt 139 'program zamknięty'
+proba 'Skok do kodu jądra' skok 139 'program zamknięty'
+proba 'Wyłączenie przerwań procesora' przerwania 132 'program zamknięty'
+proba 'Namówienie jądra, żeby nadpisało samo siebie' syscall 42 'jądro odmówiło'
+proba 'Funkcja, która wywołuje samą siebie bez końca' stos 139 'program zamknięty'
+proba 'Zajęcie całej pamięci' pamiec 137 'program zamknięty'
+proba 'Program, który bez końca tworzy swoje kopie' mnozenie 0 'kopie zamknięte'
+printf '   (działało naraz %s programów)\n\n' "$(cat /tmp/psuj.txt)"
+[ $zle = 0 ] && echo 'System działa dalej:' || echo 'Coś poszło nie tak. Stan systemu:'
+ps; free -m | head -2

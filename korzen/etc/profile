@@ -1,0 +1,2 @@
+# Czyta to wiersz poleceń po zalogowaniu (su - NAZWA, login).
+export PATH=/bin LANG=C.UTF-8 ENV=/etc/profil POWITANO=1

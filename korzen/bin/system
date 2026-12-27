@@ -1,0 +1,41 @@
+#!/bin/sh
+# Krótkie podsumowanie: co to za system i jak się miewa.
+if [ "$1" = -h ]; then
+	echo 'system pokazuje krótkie podsumowanie: jądro, procesor, pamięć, pendrive i godzinę.'
+	exit 0
+fi
+mb() { echo "$(($1 / 1024)) MB"; }
+ile() { if [ $1 -lt 1024 ]; then echo "$1 KB"; else mb $1; fi; }
+w() { printf '  %s\033[24G%s\n' "$1" "$2"; }	# kolumnę ustawia terminal, bo printf liczy bajty
+case $(awk '/^CPU implementer/ { print $4 }' /proc/cpuinfo) in
+0x61) kto=', Apple' ;;
+0x41) kto=', ARM' ;;
+*) kto= ;;
+esac
+rdzenie=$(grep -c '^processor' /proc/cpuinfo)
+s=$(cut -d. -f1 /proc/uptime)
+if [ $s -lt 60 ]; then czas="$s s"
+elif [ $s -lt 3600 ]; then czas="$((s / 60)) min"
+elif [ $s -lt 86400 ]; then czas="$((s / 3600)) godz. $((s % 3600 / 60)) min"
+else czas="$((s / 86400)) dni $((s % 86400 / 3600)) godz."
+fi
+set -- $(awk '/^MemTotal:/ { t = $2 } /^MemAvailable:/ { a = $2 } END { print t, a }' /proc/meminfo)
+razem=$1 wolne=$2
+programy=$(ls -d /proc/[0-9]* | wc -l)
+echo
+w 'Jądro:' "$(uname -v | sed 's/^#1 //; s/(/„/; s/)/”/')"
+w 'Procesor:' "ARM 64-bitowy$kto, liczba rdzeni: $rdzenie"
+w 'Działa od:' "$czas"
+w 'Pamięć zajęta:' "$(mb $((razem - wolne))) z $(mb $razem)"
+w 'Pamięć wolna:' "$(mb $wolne)"
+w 'Działające programy:' "$((programy))"
+if grep -q '^/dev/vda2 /root ' /proc/mounts; then
+	set -- $(df -Pk /root | tail -n 1)
+	w 'Pendrive:' "zajęte $(ile $3) z $(ile $2), wolne $(ile $4)"
+else
+	w 'Pendrive:' 'nie jest podłączony'
+fi
+strefa=
+[ "$(date +%Z)" = UTC ] && strefa=' (czas UTC, inny niż w Polsce)'
+w 'Data i godzina:' "$(date '+%d.%m.%Y, %H:%M')$strefa"
+echo

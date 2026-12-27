@@ -1,0 +1,9 @@
+# Czyta to każdy nowy wiersz poleceń.
+PS1='\[\e[1;33m\]kicia\[\e[0m\]:\[\e[1;36m\]\w\[\e[0m\]\$ '
+[ "$(id -u)" = 0 ] || PS1="\[\e[1;32m\]\u\[\e[0m\]@$PS1"		# zwykły użytkownik ma w wierszu swoje imię i $ zamiast #
+alias ls='ls --color=auto' ll='ls -l' wyłącz=wylacz poweroff=wylacz halt=wylacz reboot=restart
+if [ -z "$POWITANO" ]; then
+	export POWITANO=1
+	cat /etc/powitanie
+	[ -s /tmp/.dom ] && printf 'Uwaga: %s. Pliki z tej sesji znikną po wyłączeniu.\n\n' "$(cat /tmp/.dom)"
+fi

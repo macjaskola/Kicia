@@ -1,0 +1,27 @@
+#!/bin/sh
+# Pierwszy program, który uruchamia jądro. Przygotowuje system i włącza wiersz poleceń.
+export PATH=/bin TERM=linux HOME=/root USER=root LANG=C.UTF-8 ENV=/etc/profil
+hostname kicia
+mount -t tmpfs tmp /tmp 2>/dev/null
+# Katalog domowy leży na drugiej partycji pendrive'a. Bez niej system też działa, tylko niczego nie zapamięta.
+if [ -b /dev/vda2 ]; then
+	if ! mount -t ext3 /dev/vda2 /root 2>/dev/null; then echo 'nie udało się odczytać pendrive’a' > /tmp/.dom
+	elif grep -q '^/dev/vda2 /root [^ ]* ro' /proc/mounts; then echo 'pendrive jest uszkodzony albo tylko do odczytu' > /tmp/.dom; fi
+else echo 'nie ma pendrive’a' > /tmp/.dom; fi
+# Konta i hasła leżą na pendrivie razem z katalogami domowymi innych użytkowników, żeby nie znikały.
+chmod 711 /root
+if [ ! -e /tmp/.dom ] && mkdir -p /root/.konta/home 2>/dev/null; then
+	for p in passwd group shadow; do
+		[ -s /root/.konta/$p ] || cp -p /etc/$p /root/.konta/
+		[ -s /root/.konta/$p ] && ln -sf /root/.konta/$p /etc/$p
+	done
+	chmod 600 /root/.konta/shadow
+	mount --bind /root/.konta/home /home
+fi
+[ -n "$TZ" ] && echo "export TZ='$TZ'" >> /etc/profile
+cd /root
+[ -c /dev/tty2 ] && setsid ekrany </dev/null >/dev/null 2>&1 &
+while :; do
+	setsid cttyhack sh
+	echo 'Wiersz poleceń zakończony, uruchamiam nowy. Żeby wyłączyć system, wpisz: wylacz'
+done

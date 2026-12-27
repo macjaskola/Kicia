@@ -1,0 +1,27 @@
+#!/bin/sh
+cat <<'KONIEC'
+
+  doom       gra Doom; klawisze pokaże: doom -h
+  pokaz      krótki pokaz: pliki, programy działające naraz, pamięć
+  zepsuj     programy, które celowo próbują zepsuć system
+  top        działające programy na żywo (wyjście: q)
+  ls -l /    lista plików
+  pisz plik  edytor tekstu, na przykład: pisz lista.txt
+  dysk       ile miejsca zostało na pendrivie
+  system     podsumowanie: pamięć, procesor, godzina
+  ratunek    konsola ratunkowa w samym jądrze
+  adduser    nowe konto, na przykład: adduser ala (przejście na nie: su - ala)
+  passwd     zmiana hasła
+  dmesg      co jądro wypisało przy starcie
+  clear      czyści ekran
+  restart    uruchamia system od nowa
+  wylacz     wyłącza system i zamyka okno
+
+  Polskie litery: prawy Option i litera (Option+x daje ź).
+  Działający program przerywa Ctrl+C. Strzałka w górę przywołuje wcześniejsze polecenia, także sprzed wyłączenia.
+  Są cztery ekrany, każdy z osobnym wierszem poleceń: Option+1, Option+2, Option+3, Option+4.
+  Option+0 zatrzymuje cały system i otwiera konsolę ratunkową, także gdy program się zawiesi.
+  Pliki z katalogu domowego (/root) zostają na zawsze, reszta znika po wyłączeniu.
+  Wszystkie dostępne polecenia: busybox
+
+KONIEC

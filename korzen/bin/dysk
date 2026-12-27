@@ -1,0 +1,41 @@
+#!/bin/sh
+# Stan pendrive'a, na którym leży katalog domowy.
+if [ "$1" = -h ]; then
+	echo 'dysk pokazuje, ile miejsca jest na pendrivie i które pliki zajmują go najwięcej.'
+	exit 0
+fi
+opcje=$(awk '$1 == "/dev/vda2" && $2 == "/root" { print $4 }' /proc/mounts)
+if [ -z "$opcje" ]; then
+	echo 'Pendrive nie jest podłączony.'
+	echo 'Pliki w katalogu domowym są tylko w pamięci i znikną po wyłączeniu.'
+	exit 1
+fi
+# Rozmiar w KB zapisany po ludzku, z przecinkiem.
+ile() { awk -v k="$1" 'BEGIN { if (k < 1024) s = k " KB"; else s = sprintf("%.1f MB", k / 1024); sub(/\./, ",", s); print s }'; }
+set -- $(df -Pk /root | tail -n 1)
+echo
+echo "Pendrive (katalog domowy /root)"
+echo "  zajęte:        $(ile $3)"
+echo "  wolne:         $(ile $4)"
+echo "  razem:         $(ile $2)"
+echo "  liczba plików: $(find /root -xdev -type f | wc -l)"
+case ",$opcje," in
+*,ro,*) echo '  zapis:         NIE, pendrive jest tylko do odczytu' ;;
+*) echo '  zapis:         tak, można zapisywać' ;;
+esac
+echo
+cd /root || exit 1
+lista=$(for p in * .[!.]* ..?*; do
+	if [ -e "$p" ] || [ -L "$p" ]; then du -sk "./$p" 2>/dev/null; fi
+done | sort -rn | head -n 5)
+if [ -z "$lista" ]; then
+	echo 'Katalog domowy jest pusty.'
+else
+	echo 'Najwięcej miejsca w katalogu domowym zajmują:'
+	echo "$lista" | while read -r kb p; do
+		p=${p#./}
+		[ -d "$p" ] && [ ! -L "$p" ] && p="$p/  (katalog)"
+		printf '  %9s  %s\n' "$(ile $kb)" "$p"
+	done
+fi
+echo

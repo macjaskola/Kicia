@@ -1,0 +1,3 @@
+#!/bin/sh
+# Otwiera konsolę ratunkową w jądrze. System stoi, dopóki ktoś nie wpisze tam: wroc
+echo > /proc/ratunek
